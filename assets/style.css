@@ -39,7 +39,7 @@ body {
     color: var(--cocoa-brown);
     line-height: 1.7;
     overflow-x: hidden;
-    cursor: url("image/cursor.png") 12 16, auto;
+    cursor: url("../image/cursor.png") 12 16, auto;
 }
 
 /* 維持自訂手繪鼠標 */
@@ -48,7 +48,7 @@ button,
 .music-toggle,
 .pill-tag,
 .skill-card {
-    cursor: url("image/cursor.png") 12 16, pointer;
+    cursor: url("../image/cursor.png") 12 16, pointer;
 }
 
 .container {
