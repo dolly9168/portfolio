@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李映璇 Linx | 個人履歷作品集</title>
+    <!-- 引入 Google Fonts: Chiron GoRound TC 字體 -->
+    <!-- 參考來源: Google Fonts 官方嵌入語法 https://fonts.google.com/specimen/Chiron+GoRound+TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 頂部固定導覽列 (HTML5 header 與 nav 標籤) -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#about" class="brand-logo">
+                <img src="image/logo.png" alt="標誌" class="logo-img">
+                <span>Linx's studio</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-item active-pill">基本資訊</a></li>
+                <li><a href="#skills" class="nav-item">專業技能</a></li>
+                <li><a href="#experience" class="nav-item">個人經歷</a></li>
+                <li><a href="#contact" class="nav-item">聯絡資訊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 修改1：背景音樂循環播放浮動控制器 (滑鼠移上去展開 + 自動播放與暫停修復) -->
+    <aside class="music-widget">
+        <button type="button" id="music-btn" class="music-toggle" aria-label="切換背景音樂">
+            <span class="music-icon" id="music-icon">🎵</span>
+            <span class="music-text" id="music-status">播放原創背景音樂</span>
+        </button>
+        <audio id="bg-music" src="music/bk_music.mp3" autoplay loop preload="auto"></audio>
+    </aside>
+
+    <main>
+        <!-- (一) 個人基本資訊 -->
+        <section id="about" class="hero-section">
+            <div class="container">
+                <div class="hero-title-group">
+                    <p class="section-subtitle">FRESHLY BAKED INTRODUCTION · 剛出爐的自我介紹</p>
+                    <h1 class="main-heading">溫柔初心，好奇思維，點亮甜美靈感。</h1>
+                    <p class="welcome-text">歡迎來到我的數位甜點角落——請放輕鬆，開啟音樂一起逛逛吧！</p>
+                </div>
+
+                <div class="about-grid">
+                    <!-- 左側 -->
+                    <div class="profile-column">
+                        <div class="avatar-lace-frame">
+                            <img src="image/profile.jpg" alt="李映璇個人照片" class="profile-photo">
+                            <img src="image/badge.png" alt="小徽章" class="avatar-badge">
+                        </div>
+
+                        <div class="status-box">
+                            <div class="status-pill">
+                                <span class="status-dot"></span>
+                                <span>積極尋找實習與專案合作機會</span>
+                            </div>
+                            <p class="location-label">📍 台灣 桃園市 / 基隆市</p>
+                            <img src="image/deco1.png" alt="插畫1" class="mini-cake-deco">
+                        </div>
+                    </div>
+
+                    <!-- 右側 -->
+                    <div class="bio-column">
+                        <p class="greeting-text">哈囉，我是</p>
+                        <h2 class="profile-name">李映璇 Linx</h2>
+                        <p class="profile-role">跨領域創意開發者 ＆ 視覺互動設計師</p>
+
+                        <!-- 個人標語 -->
+                        <div class="slogan-banner">
+                            <p>「以程式邏輯築起骨架，用溫柔設計與手作溫度填滿每一個像素。」</p>
+                        </div>
+
+                        <!-- 自我介紹卡片 -->
+                        <article class="bio-card">
+                            <h3 class="bio-card-title">關於我的一小片切片 (About Me)</h3>
+                            <p class="bio-paragraph">
+                                我目前就讀於中原大學資訊管理學系，喜歡將嚴謹的系統邏輯轉化為溫暖、直覺且富有趣味的數位互動體驗。個性溫和且具高度同理心，在團隊中總是能傾聽不同聲音並凝聚共識。
+                            </p>
+                            <div class="traits-grid">
+                                <div class="trait-item">
+                                    <h4>✨ 個人優勢與特質</h4>
+                                    <p>心思細膩、具跨領域整合力（能同時溝通工程與設計）、抗壓性強且樂於主動學習新技術。</p>
+                                </div>
+                                <div class="trait-item">
+                                    <h4>🌱 調整與成長中</h4>
+                                    <p>過去偶爾會因為追求細節完美而花費較多時間，現在學會透過敏捷排程與階段性目標，在品質與效率間取得最佳平衡。</p>
+                                </div>
+                            </div>
+                            <p class="hobby-line">
+                                <strong>🎨 日常興趣：</strong>3D 角色建模、皮革與布藝縫紉手作、鉤針編織、木雕與石塑黏土、數位音樂編曲、小說寫作。
+                            </p>
+                        </article>
+
+                        <!-- 個人特質 -->
+                        <div class="tag-group">
+                            <span class="pill-tag tag-pink">創意發想者</span>
+                            <span class="pill-tag tag-green">溫暖團隊協作者</span>
+                            <span class="pill-tag tag-cream">終身自學實踐家</span>
+                            <span class="pill-tag tag-pink">手作與音樂愛好者</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 其他資料 -->
+                <div class="extra-info-bar">
+                    <div class="info-cell">
+                        <span class="info-label">EDUCATION 學歷背景</span>
+                        <strong class="info-value">中原大學 資訊管理學系 (在學中)</strong>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">BIRTHDAY 出生日期</span>
+                        <strong class="info-value">2006 年 01 月 13 日</strong>
+                    </div>
+                    <div class="info-cell">
+                        <span class="info-label">LIFE MOTTO 人生座右銘</span>
+                        <strong class="info-value">思想是風，智識是帆，人是船。</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分隔線 -->
+        <div class="lace-divider"></div>
+
+        <!-- (二) 個人專業與技能區塊 -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <p class="section-step">01 / THE INGREDIENTS 技能配方</p>
+                        <h2 class="section-title">精心調配的跨領域技能組合</h2>
+                        <p class="section-desc">一撮程式邏輯、一匙視覺美感，再加上滿滿的創作熱情（純 CSS 視覺化呈現）</p>
+                    </div>
+                    <span class="section-note">ALWAYS LEARNING · 持續精進中</span>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- 技能 1：HTML5 & CSS -->
+                    <article class="skill-card">
+                        <div class="skill-top">
+                            <div>
+                                <span class="skill-category">FRONTEND 網頁前端</span>
+                                <h3 class="skill-name">HTML5 &amp; CSS</h3>
+                            </div>
+                            <span class="skill-score-pink skill-num" data-target="92">0%</span>
+                        </div>
+                        <p class="skill-detail">語意化標籤架構、網頁排版與 CSS 互動動畫設計</p>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-pink" data-width="92%"></div>
+                        </div>
+                        <div class="skill-footer">
+                            <div class="mini-tags">
+                                <span>語意化架構</span>
+                                <span>Flex/Grid 排版</span>
+                            </div>
+                            <div class="css-stars" aria-label="五顆星">★★★★★</div>
+                        </div>
+                    </article>
+
+                    <!-- 技能 2：Java & Python -->
+                    <article class="skill-card">
+                        <div class="skill-top">
+                            <div>
+                                <span class="skill-category">PROGRAMMING 程式開發</span>
+                                <h3 class="skill-name">Java &amp; Python</h3>
+                            </div>
+                            <span class="skill-score-green skill-num" data-target="85">0%</span>
+                        </div>
+                        <p class="skill-detail">物件導向程式設計、資料結構演算法與資料庫系統串接</p>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-green" data-width="85%"></div>
+                        </div>
+                        <div class="skill-footer">
+                            <div class="mini-tags">
+                                <span>物件導向</span>
+                                <span>資料結構</span>
+                            </div>
+                            <div class="css-stars" aria-label="四顆半星">★★★★☆</div>
+                        </div>
+                    </article>
+
+                    <!-- 技能 3：Flutter & SQL 資料庫 -->
+                    <article class="skill-card">
+                        <div class="skill-top">
+                            <div>
+                                <span class="skill-category">APP &amp; DATABASE 系統開發</span>
+                                <h3 class="skill-name">Flutter &amp; SQL</h3>
+                            </div>
+                            <span class="skill-score-pink skill-num" data-target="80">0%</span>
+                        </div>
+                        <p class="skill-detail">跨平台行動應用程式開發、關聯式資料庫正規化與查詢設計</p>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-pink" data-width="80%"></div>
+                        </div>
+                        <div class="skill-footer">
+                            <div class="mini-tags">
+                                <span>跨平台 App</span>
+                                <span>資料庫設計</span>
+                            </div>
+                            <div class="css-stars" aria-label="四顆星">★★★★☆</div>
+                        </div>
+                    </article>
+
+                    <!-- 技能 4：UI/UX & Blender 3D -->
+                    <article class="skill-card">
+                        <div class="skill-top">
+                            <div>
+                                <span class="skill-category">DESIGN 視覺與建模</span>
+                                <h3 class="skill-name">Figma &amp; Blender 3D</h3>
+                            </div>
+                            <span class="skill-score-green skill-num" data-target="88">0%</span>
+                        </div>
+                        <p class="skill-detail">介面原型設計、Q 版角色建模、骨架綁定與動畫製作</p>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-green" data-width="88%"></div>
+                        </div>
+                        <div class="skill-footer">
+                            <div class="mini-tags">
+                                <span>UI 原型設計</span>
+                                <span>3D 角色建模</span>
+                            </div>
+                            <div class="css-stars" aria-label="五顆星">★★★★★</div>
+                        </div>
+                    </article>
+
+                    <!-- 技能 5：手作能力 -->
+                    <article class="skill-card">
+                        <div class="skill-ring-layout">
+                            <div>
+                                <span class="skill-category">HANDCRAFT 手作工藝</span>
+                                <h3 class="skill-name">多元手作與立體工藝</h3>
+                                <p class="skill-detail">擅長傳統皮革手縫、縫紉機布藝製作、鉤針編織、樟木雕刻與石塑黏土模型捏塑</p>
+                                <div class="mini-tags">
+                                    <span>皮革與縫紉</span>
+                                    <span>木雕與黏土</span>
+                                </div>
+                            </div>
+                            <!-- 純 CSS conic-gradient 圓環 -->
+                            <div class="css-circle-gauge gauge-100">
+                                <div class="gauge-inner skill-num" data-target="100">0%</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 技能 6：英語能力 -->
+                    <article class="skill-card">
+                        <div class="skill-ring-layout">
+                            <div>
+                                <span class="skill-category">LANGUAGE &amp; AUDIO 國際溝通</span>
+                                <h3 class="skill-name">英語溝通 (TOEIC 730)</h3>
+                                <p class="skill-detail">具備全英文簡報與技術文獻閱讀能力</p>
+                                <div class="mini-tags">
+                                    <span>TOEIC 730</span>
+                                    <span>英語溝通</span>
+                                </div>
+                            </div>
+                            <!-- 純 CSS conic-gradient 圓環 -->
+                            <div class="css-circle-gauge gauge-82">
+                                <div class="gauge-inner skill-num" data-target="82">0%</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- (三) 個人經歷區塊 (#experience) -->
+        <section id="experience" class="experience-section">
+            <div class="container">
+                <p class="section-step">02 / LAYERS OF EXPERIENCE 成長夾層</p>
+                <h2 class="section-title">一步一腳印，累積有溫度的實戰經驗</h2>
+                <p class="section-desc">那些塑造我能力與視野的專案開發、服務學習與創作歷程</p>
+
+                <div class="experience-list">
+                    <!-- 經歷 1：專題開發 -->
+                    <article class="exp-card">
+                        <div class="exp-thumb-wrapper">
+                            <img src="image/exp_project1.jpg" alt="揪淨淨灘App專案介面與3D模型" class="exp-img">
+                            <span class="exp-date-caption">2026 · 跨平台應用與 3D 整合專題</span>
+                        </div>
+                        <div class="exp-content">
+                            <div class="exp-header-line">
+                                <span class="role-badge badge-pink">專案開發與 3D 美術設計</span>
+                                <a href="https://canva.link/ee0uo6hzagt0i50" target="_blank" rel="noopener" class="proof-btn">查看專案作品集 →</a>
+                            </div>
+                            <h3 class="exp-title">「一探揪淨」—— 結合 3D 虛擬人偶與遊戲化任務之環保淨灘 App</h3>
+                            <p class="exp-description">
+                                在這項專題中，我使用 Flutter 建立台灣 2D 互動地圖與社群動態牆，並獨立運用 Blender 建模設計可愛的 Q 版 3D 虛擬人偶與專屬虛擬房間，讓使用者能透過完成淨灘環保任務獲得獎勵並佈置空間。這次經驗讓我學會如何將複雜的資料庫結構與遊戲化機制結合，並深刻體會到以使用者體驗為中心、讓嚴肅的環保議題變得親民有趣的產品設計思維。
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 經歷 2：服務學習與團隊活動 -->
+                    <article class="exp-card">
+                        <div class="exp-thumb-wrapper">
+                            <img src="image/exp_project2.jpg" alt="桃園蚵間海岸淨灘活動紀錄" class="exp-img">
+                            <span class="exp-date-caption">2026 · 服務學習與團隊企劃</span>
+                        </div>
+                        <div class="exp-content">
+                            <div class="exp-header-line">
+                                <span class="role-badge badge-green">團隊協作與活動紀錄企劃</span>
+                                <a href="https://canva.link/wewim7achpgk3aw" target="_blank" rel="noopener" class="proof-btn">觀看活動紀錄報告 →</a>
+                            </div>
+                            <h3 class="exp-title">桃園蚵間海岸實地淨灘服務學習專案</h3>
+                            <p class="exp-description">
+                                我與五位專案組員共同策劃並執行海岸實地淨灘行動，走訪桃園蚵間海岸。在過程中我將實地觀察到的海漂垃圾痛點轉化為後續數位專案的研發靈感。透過實地走入海岸線，我不僅培養了跨部門溝通與活動風險控管的能力，更學會如何從真實社會問題中挖掘需求，將團隊合作的力量化為具體的環境改善行動。
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 經歷 3：工藝創作 -->
+                    <article class="exp-card">
+                        <div class="exp-thumb-wrapper">
+                            <img src="image/exp_project3.jpg" alt="手作皮革作品" class="exp-img">
+                            <span class="exp-date-caption">2026 · 傳統皮革工藝與產品結構設計</span>
+                        </div>
+                        <div class="exp-content">
+                            <div class="exp-header-line">
+                                <span class="role-badge badge-pink">獨立工藝設計與手縫製作</span>
+                                <a href="https://canva.link/bgkosft6e4ojjh4" target="_blank" rel="noopener" class="proof-btn">檢視創作與工藝佐證 →</a>
+                            </div>
+                            <h3 class="exp-title">客製化手縫植鞣真皮短夾</h3>
+                            <p class="exp-description">
+                                在這項獨立工藝創作中，我擔任產品結構設計師與手工皮件製作者。我從零開始規劃含零錢袋與多卡層的短夾版型，選用橄欖綠植鞣革搭配柔軟綿羊皮內裡，並透過菱斬打孔、0.45mm 蠟線雙針鞍縫（Saddle Stitch）、五金四合釦安裝，以及 Tokonole 床面與邊緣打磨封邊，獨立完成每一道精細工序。這次經驗讓我深刻體會到立體空間結構與公差計算的重要性，不僅磨練出極高的耐心與細節控管力，也讓我將這份「講究手感與結構嚴謹度」的職人精神，融入日常的介面排版與軟體開發之中。
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- (四) 聯絡資訊 -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-lace-top"></div>
+                    <div class="contact-inner">
+                        <div class="contact-illustration">
+                            <img src="image/deco2.png" alt="插畫2" class="contact-cake-img">
+                        </div>
+                        <div class="contact-info-box">
+                            <p class="section-step">03 / SAY HELLO 聯絡方式</p>
+                            <h2 class="contact-heading">讓我們一起創造甜美有溫度的作品吧！</h2>
+                            <p class="contact-subtext">
+                                無論是實習機會、專案合作、程式交流，或是想聊聊手作，都歡迎隨時寫信給我！
+                            </p>
+                            <div class="contact-actions">
+                                <!-- Email -->
+                                <a href="mailto:zoe950113@gmail.com?subject=%E4%BE%86%E8%87%AA%E5%80%8B%E4%BA%BA%E5%B1%A5%E6%AD%B7%E7%B6%B2%E9%A0%81%E7%9A%84%E8%81%AF%E7%B5%A1" class="email-cta-btn">
+                                    寄送 Email 給我 →
+                                </a>
+
+                                <!-- 社群連結 -->
+                                <div class="social-group">
+                                    <span class="social-label">FIND ME ONLINE 社群連結</span>
+                                    <div class="social-icons">
+                                        <!-- Facebook 圖示 -->
+                                        <a href="https://www.facebook.com/profile.php?id=100057357563549&locale=zh_TW" target="_blank" rel="noopener" class="social-circle" title="Facebook" aria-label="Facebook">
+                                            <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                                            </svg>
+                                        </a>
+                                        <!-- Instagram 圖示 -->
+                                        <a href="https://www.instagram.com/pigeon.8954867/" target="_blank" rel="noopener" class="social-circle" title="Instagram" aria-label="Instagram">
+                                            <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                                            </svg>
+                                        </a>
+                                        <!-- LinkedIn 圖示 -->
+                                        <a href="https://www.linkedin.com/in/%E4%B9%8B-%E5%85%AD-9a06a4397/" target="_blank" rel="noopener" class="social-circle" title="LinkedIn" aria-label="LinkedIn">
+                                            <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                            </svg>
+                                        </a>
+                                        <!-- GitHub 圖示 -->
+                                        <a href="https://github.com/dolly9168" target="_blank" rel="noopener" class="social-circle" title="GitHub" aria-label="GitHub">
+                                            <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="email-address-text">信箱：zoe950113@gmail.com（點擊上方按鈕即可直接發信）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+        <div class="container footer-flex">
+            <div class="footer-left">
+                <img src="image/logo.png" alt="標誌" class="footer-mini-logo">
+                <span>以真心與一點點草莓魔法親手打造 · Made with HTML5 &amp; CSS</span>
+            </div>
+            <div class="footer-right">
+                <span>© 2026 李映璇 (Linx Lee) · 保持好奇，保持甜美。</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 互動與動態特效 -->
+    <script>
+        /* ==========================================================================
+           1. [特效] 進入網頁自動播放音樂 & 點擊切換播放/暫停 — 使用 HTML5 Audio API
+           參考來源: MDN Web Docs - HTMLMediaElement https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement
+           ========================================================================== */
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const musicStatus = document.getElementById('music-status');
+        const musicIcon = document.getElementById('music-icon');
+
+        function updateMusicUI(isPlaying) {
+            if (isPlaying) {
+                musicStatus.textContent = '音樂播放中 (點擊暫停)';
+                musicIcon.textContent = '🎶';
+                musicBtn.classList.add('playing');
+            } else {
+                musicStatus.textContent = '已暫停 (點擊播放音樂)';
+                musicIcon.textContent = '🎵';
+                musicBtn.classList.remove('playing');
+            }
+        }
+
+        // 嘗試一進入網頁立即自動播放；若被瀏覽器安全政策攔截，則在使用者首次點擊頁面時自動播放
+        window.addEventListener('DOMContentLoaded', function () {
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(function () {
+                    updateMusicUI(true);
+                }).catch(function () {
+                    updateMusicUI(false);
+                    const startAudioOnFirstInteract = function (event) {
+                        if (!musicBtn.contains(event.target)) {
+                            bgMusic.play().then(function () {
+                                updateMusicUI(true);
+                            }).catch(function () {});
+                        }
+                        document.removeEventListener('click', startAudioOnFirstInteract);
+                    };
+                    document.addEventListener('click', startAudioOnFirstInteract);
+                });
+            }
+        });
+
+        // 點擊音樂按鈕時精準切換播放與暫停
+        musicBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            if (bgMusic.paused) {
+                bgMusic.play().then(function () {
+                    updateMusicUI(true);
+                });
+            } else {
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
+        });
+
+        /* ==========================================================================
+           2. [特效] 點擊導覽列或滾動頁面時自動切換選取膠囊狀態 — 使用 IntersectionObserver 與 click 事件
+           參考來源: MDN Web Docs - Intersection Observer API https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+           ========================================================================== */
+        const navLinks = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('main section[id]');
+
+        // 點擊導覽列時立即切換 active-pill 選取狀態
+        navLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                navLinks.forEach(function (item) {
+                    item.classList.remove('active-pill');
+                });
+                this.classList.add('active-pill');
+            });
+        });
+
+        // 滾動網頁時自動偵測目前所在區塊並同步導覽列狀態
+        const navObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    const currentId = entry.target.getAttribute('id');
+                    navLinks.forEach(function (link) {
+                        link.classList.remove('active-pill');
+                        if (link.getAttribute('href') === '#' + currentId) {
+                            link.classList.add('active-pill');
+                        }
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-35% 0px -55% 0px'
+        });
+
+        sections.forEach(function (sec) {
+            navObserver.observe(sec);
+        });
+
+        /* ==========================================================================
+           3. [特效] 跳轉或滾動至專業技能區塊時，觸發進度條加載與百分比數字跳動動畫
+           ========================================================================== */
+        const skillsSection = document.getElementById('skills');
+        const progressFills = document.querySelectorAll('.progress-fill');
+        const skillNums = document.querySelectorAll('.skill-num');
+
+        function animateSkillLoading() {
+            // 先重置為 0 再觸發加載
+            progressFills.forEach(function (bar) {
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+                bar.classList.remove('is-loaded');
+                void bar.offsetWidth; // 觸發重繪 (Reflow)
+                bar.style.transition = 'width 1.4s cubic-bezier(0.22, 1, 0.36, 1)';
+                bar.style.width = bar.getAttribute('data-width');
+                bar.classList.add('is-loaded');
+            });
+
+            // 技能卡片加上 loaded class 觸發圓環加載動畫
+            skillsSection.classList.remove('skills-loaded');
+            void skillsSection.offsetWidth;
+            skillsSection.classList.add('skills-loaded');
+
+            // 百分比數字從 0% 累加跳動至目標數值
+            skillNums.forEach(function (numEl) {
+                const target = parseInt(numEl.getAttribute('data-target'), 10);
+                let current = 0;
+                const duration = 1200;
+                const stepTime = Math.max(Math.floor(duration / target), 15);
+                const timer = setInterval(function () {
+                    current += 2;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    numEl.textContent = current + '%';
+                }, stepTime);
+            });
+        }
+
+        const skillsObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    animateSkillLoading();
+                }
+            });
+        }, {
+            threshold: 0.25
+        });
+
+        if (skillsSection) {
+            skillsObserver.observe(skillsSection);
+        }
+    </script>
+</body>
+</html>

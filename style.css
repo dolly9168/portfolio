@@ -1,0 +1,1023 @@
+/* ==========================================================================
+   全域變數與基礎設定 (日系草莓奶油甜點配色)
+   ========================================================================== */
+:root {
+    --bg-cream: #fffdf9;
+    --bg-soft-pink: #fff0f4;
+    --gingham-pink: rgba(255, 198, 212, 0.35);
+    --strawberry-pink: #ff9eaa;
+    --strawberry-dark: #e86f88;
+    --pastel-pink-pill: #ffd6e0;
+    --mint-green: #bde0c2;
+    --mint-dark: #4f8a5b;
+    --cocoa-brown: #4a332d;
+    --cocoa-muted: #7d635b;
+    --card-white: #ffffff;
+    --border-soft: #f7dce2;
+    --shadow-soft: 0 10px 25px rgba(232, 111, 136, 0.1);
+    --shadow-hover: 0 16px 32px rgba(232, 111, 136, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* [特效] 點擊導覽列錨點時網頁平滑捲動至對應區塊 — 使用 scroll-behavior: smooth */
+/* 參考來源: MDN Web Docs - scroll-behavior https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* [特效] 全域自訂手繪鼠標 — 使用 cursor: url() 搭配預設鼠標備援 */
+/* 參考來源: MDN Web Docs - cursor https://developer.mozilla.org/en-US/docs/Web/CSS/cursor */
+body {
+    font-family: "Chiron GoRound TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--cocoa-brown);
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: url("image/cursor.png") 12 16, auto;
+}
+
+/* 維持自訂手繪鼠標 */
+a,
+button,
+.music-toggle,
+.pill-tag,
+.skill-card {
+    cursor: url("image/cursor.png") 12 16, pointer;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   頂部膠囊導覽列 (Header & Nav)
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 16px;
+    z-index: 1000;
+    padding: 0 24px;
+    margin-bottom: 16px;
+}
+
+.navbar {
+    max-width: 1040px;
+    margin: 0 auto;
+    background-color: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--cocoa-brown);
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* [特效] 滑鼠移到左上角草莓 Logo 時微幅搖擺放大 — 使用 transition + transform: rotate & scale */
+.logo-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+
+.brand-logo:hover .logo-img {
+    transform: rotate(-15deg) scale(1.2);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* [特效] 滑鼠移到導覽列按鈕時向上浮起並切換草莓粉底色 — 使用 transition + transform: translateY */
+.nav-item {
+    text-decoration: none;
+    color: var(--cocoa-brown);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 6px 18px;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active-pill,
+.nav-item:hover {
+    background-color: var(--pastel-pink-pill);
+    color: var(--cocoa-brown);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   右下角背景音樂懸浮播放器 (平時收合為圓形，滑鼠移上去才展開文字)
+   ========================================================================== */
+.music-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+}
+
+/* [特效] 音樂按鈕平時為圓形音符，滑鼠移上時平滑展開顯示文字，播放時產生呼吸燈動畫 — 使用 transition + max-width + @keyframes */
+.music-toggle {
+    font-family: inherit;
+    background-color: var(--card-white);
+    color: var(--cocoa-brown);
+    border: 2px solid var(--strawberry-pink);
+    height: 48px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: float-bob 3s ease-in-out infinite;
+    overflow: hidden;
+}
+
+.music-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.music-text {
+    max-width: 0;
+    opacity: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin-left 0.3s ease;
+}
+
+.music-toggle:hover {
+    background-color: var(--pastel-pink-pill);
+    padding: 0 18px;
+    transform: scale(1.05);
+}
+
+.music-toggle:hover .music-text {
+    max-width: 200px;
+    opacity: 1;
+    margin-left: 8px;
+}
+
+.music-toggle.playing {
+    background-color: var(--mint-green);
+    border-color: var(--mint-dark);
+    animation: pulse-glow 1.8s infinite;
+}
+
+@keyframes float-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(189, 224, 194, 0.8);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(189, 224, 194, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(189, 224, 194, 0);
+    }
+}
+
+/* ==========================================================================
+   (一) 個人基本資訊區塊 (#about) - 粉紅野餐格紋背景
+   ========================================================================== */
+/* 參考來源: CSS repeating-linear-gradient 格紋背景技巧 https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/repeating-linear-gradient */
+.hero-section {
+    padding: 56px 0 48px;
+    background-color: var(--bg-soft-pink);
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 24px, var(--gingham-pink) 24px, var(--gingham-pink) 48px),
+        repeating-linear-gradient(90deg, transparent, transparent 24px, var(--gingham-pink) 24px, var(--gingham-pink) 48px);
+    border-top: 4px dotted var(--strawberry-pink);
+}
+
+.hero-title-group {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.section-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--strawberry-dark);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.main-heading {
+    font-size: 2.3rem;
+    color: var(--cocoa-brown);
+    margin-bottom: 10px;
+}
+
+.welcome-text {
+    font-size: 0.95rem;
+    color: var(--cocoa-muted);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+/* 左欄：奶油花邊個人頭像框 */
+.profile-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* [特效] 滑鼠移到個人照片框時輕微旋轉並放大 — 使用 transition + transform: scale & rotate */
+.avatar-lace-frame {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    padding: 14px;
+    background-color: var(--card-white);
+    border-radius: 50%;
+    border: 4px dashed var(--pastel-pink-pill);
+    box-shadow: 0 12px 28px rgba(232, 111, 136, 0.18);
+    transition: transform 0.4s ease;
+    margin-bottom: 20px;
+}
+
+.avatar-lace-frame:hover {
+    transform: scale(1.04) rotate(2deg);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* [特效] 照片右下角草莓小徽章持續左右輕晃動畫 — 使用 @keyframes + animation */
+.avatar-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    animation: badge-wiggle 2.6s ease-in-out infinite;
+}
+
+@keyframes badge-wiggle {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+    50% {
+        transform: rotate(12deg) scale(1.08);
+    }
+}
+
+.status-box {
+    position: relative;
+    text-align: center;
+    width: 100%;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--card-white);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 8px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #5bb36d;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.location-label {
+    font-size: 0.85rem;
+    color: var(--cocoa-muted);
+}
+
+/* [特效] 滑鼠移到小草莓蛋糕插畫時彈跳放大 — 使用 transition + transform */
+.mini-cake-deco {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-top: 8px;
+    transition: transform 0.3s ease;
+}
+
+.mini-cake-deco:hover {
+    transform: translateY(-6px) scale(1.12);
+}
+
+/* 右欄：個人介紹與標語 */
+.greeting-text {
+    color: var(--strawberry-dark);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.profile-name {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin: 4px 0 6px;
+}
+
+.profile-role {
+    font-size: 1.05rem;
+    color: var(--cocoa-muted);
+    margin-bottom: 16px;
+}
+
+/* 淺綠色個人 Slogan 橫幅 */
+.slogan-banner {
+    background-color: var(--mint-green);
+    color: var(--cocoa-brown);
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(79, 138, 91, 0.12);
+}
+
+/* 自我介紹白底卡片 */
+.bio-card {
+    background-color: var(--card-white);
+    border-radius: 20px;
+    padding: 24px;
+    border: 2px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 18px;
+}
+
+.bio-card-title {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+
+.bio-paragraph {
+    font-size: 0.95rem;
+    color: var(--cocoa-muted);
+    margin-bottom: 16px;
+}
+
+.traits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px dashed var(--border-soft);
+    border-bottom: 1px dashed var(--border-soft);
+    margin-bottom: 14px;
+}
+
+.trait-item h4 {
+    font-size: 0.9rem;
+    color: var(--strawberry-dark);
+    margin-bottom: 4px;
+}
+
+.trait-item p {
+    font-size: 0.88rem;
+    color: var(--cocoa-brown);
+}
+
+.hobby-line {
+    font-size: 0.9rem;
+    color: var(--cocoa-muted);
+}
+
+/* 特質膠囊標籤 */
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* [特效] 滑鼠移到特質標籤時往上微跳 — 使用 transition + transform: translateY */
+.pill-tag {
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: transform 0.25s ease;
+}
+
+.pill-tag:hover {
+    transform: translateY(-3px);
+}
+
+.tag-pink {
+    background-color: var(--pastel-pink-pill);
+    color: var(--cocoa-brown);
+}
+
+.tag-green {
+    background-color: var(--mint-green);
+    color: var(--cocoa-brown);
+}
+
+.tag-cream {
+    background-color: var(--card-white);
+    border: 1.5px solid var(--border-soft);
+    color: var(--cocoa-brown);
+}
+
+/* 底部補充資訊三欄列 */
+.extra-info-bar {
+    background-color: var(--card-white);
+    border-radius: 18px;
+    padding: 18px 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    border: 2px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+}
+
+.info-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--strawberry-dark);
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+.info-value {
+    font-size: 0.98rem;
+    margin-top: 2px;
+}
+
+/* 純 CSS 奶油蕾絲波浪分隔線 */
+.lace-divider {
+    height: 20px;
+    background-image: radial-gradient(circle at 10px -2px, var(--bg-soft-pink) 12px, transparent 13px);
+    background-size: 20px 20px;
+}
+
+/* ==========================================================================
+   (二) 個人專業與技能區塊 (#skills) - 純 CSS 視覺化與加載動畫
+   ========================================================================== */
+.skills-section {
+    padding: 64px 0;
+    background-color: var(--bg-cream);
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+}
+
+.section-step {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--strawberry-dark);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+.section-title {
+    font-size: 1.9rem;
+    margin-bottom: 6px;
+}
+
+.section-desc {
+    font-size: 0.95rem;
+    color: var(--cocoa-muted);
+}
+
+.section-note {
+    font-size: 0.78rem;
+    color: var(--cocoa-muted);
+    letter-spacing: 0.08em;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* [特效] 滑鼠移到技能卡片時卡片浮起並加深草莓粉陰影 — 使用 transition + transform: translateY */
+.skill-card {
+    background-color: var(--card-white);
+    border: 2px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--strawberry-pink);
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.skill-category {
+    font-size: 0.72rem;
+    color: var(--cocoa-muted);
+    letter-spacing: 0.08em;
+    display: block;
+}
+
+.skill-name {
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.skill-score-pink {
+    color: var(--strawberry-dark);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.skill-score-green {
+    color: var(--mint-dark);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.skill-detail {
+    font-size: 0.86rem;
+    color: var(--cocoa-muted);
+    margin-bottom: 14px;
+}
+
+/* 純 CSS 圓角進度條 (進入區塊時動態加載 + 糖霜流光條紋) */
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #f5ebe6;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+/* [特效] 跳轉至技能區時進度條由 0% 加載至目標寬度，並帶有動態斜紋流光效果 — 使用 transition + background-size 動畫 */
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.28) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.28) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 20px 20px;
+    animation: loading-stripes 1s linear infinite;
+}
+
+@keyframes loading-stripes {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 20px 0;
+    }
+}
+
+.fill-pink {
+    background: linear-gradient(90deg, var(--pastel-pink-pill), var(--strawberry-dark));
+}
+
+.fill-green {
+    background: linear-gradient(90deg, var(--mint-green), var(--mint-dark));
+}
+
+.skill-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mini-tags span {
+    background-color: var(--bg-soft-pink);
+    color: var(--cocoa-brown);
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.css-stars {
+    color: var(--strawberry-pink);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* 純 CSS 圓環進度圖 (使用 conic-gradient) */
+/* 參考來源: MDN Web Docs - conic-gradient() 圓餅與圓環繪製 https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/conic-gradient */
+.skill-ring-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+/* [特效] 跳轉至技能區時圓環旋轉展開，滑鼠移到技能圓環時放大 — 使用 transition + transform: scale & rotate */
+.css-circle-gauge {
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transform: rotate(-90deg) scale(0.85);
+    opacity: 0.5;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.skills-loaded .css-circle-gauge {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+}
+
+.skill-card:hover .css-circle-gauge {
+    transform: scale(1.12) rotate(8deg);
+}
+
+.gauge-100 {
+    background: conic-gradient(var(--strawberry-dark) 0% 100%, #f3e8e4 100% 100%);
+}
+
+.gauge-82 {
+    background: conic-gradient(var(--mint-dark) 0% 82%, #f3e8e4 82% 100%);
+}
+
+.gauge-inner {
+    width: 52px;
+    height: 52px;
+    background-color: var(--card-white);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--cocoa-brown);
+}
+
+/* ==========================================================================
+   (三) 個人經歷區塊 (#experience)
+   ========================================================================== */
+.experience-section {
+    padding: 64px 0;
+    background-color: var(--bg-soft-pink);
+    border-top: 3px dashed var(--pastel-pink-pill);
+    border-bottom: 3px dashed var(--pastel-pink-pill);
+}
+
+.experience-list {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* [特效] 滑鼠移到經歷卡片時整體卡片上浮，且內部佐證圖片平滑放大 — 使用 transition + transform: scale */
+.exp-card {
+    background-color: var(--card-white);
+    border: 2px solid var(--border-soft);
+    border-radius: 24px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.exp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.exp-thumb-wrapper {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.exp-img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.exp-card:hover .exp-img {
+    transform: scale(1.06);
+}
+
+.exp-date-caption {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--cocoa-muted);
+    margin-top: 8px;
+}
+
+.exp-header-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.role-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+}
+
+.badge-pink {
+    background-color: var(--pastel-pink-pill);
+    color: var(--cocoa-brown);
+}
+
+.badge-green {
+    background-color: var(--mint-green);
+    color: var(--cocoa-brown);
+}
+
+.proof-btn {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: var(--bg-soft-pink);
+    color: var(--strawberry-dark);
+    padding: 6px 16px;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+
+.proof-btn:hover {
+    background-color: var(--strawberry-dark);
+    color: var(--card-white);
+}
+
+.exp-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.exp-description {
+    font-size: 0.94rem;
+    color: var(--cocoa-muted);
+    text-align: justify;
+}
+
+/* ==========================================================================
+   (四) 聯絡資訊區塊 (#contact) & 頁尾 (Footer)
+   ========================================================================== */
+.contact-section {
+    padding: 68px 0 48px;
+    background-color: var(--bg-cream);
+}
+
+.contact-card {
+    background-color: var(--pastel-pink-pill);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+}
+
+/* 卡片頂部白色奶油蕾絲邊 */
+.contact-lace-top {
+    height: 16px;
+    background-image: radial-gradient(circle at 10px 0px, var(--bg-cream) 10px, transparent 11px);
+    background-size: 20px 16px;
+}
+
+.contact-inner {
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.contact-illustration {
+    text-align: center;
+}
+
+/* [特效] 聯絡區草莓蛋糕插畫持續輕柔上下漂浮 — 使用 @keyframes + animation */
+.contact-cake-img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    animation: float-bob 3.5s ease-in-out infinite;
+}
+
+.contact-heading {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+.contact-subtext {
+    font-size: 0.95rem;
+    color: var(--cocoa-brown);
+    margin-bottom: 22px;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 14px;
+}
+
+/* [特效] 滑鼠移到寄信按鈕時放大並切換草莓紅底色 — 使用 transition + transform: scale */
+.email-cta-btn {
+    text-decoration: none;
+    background-color: var(--cocoa-brown);
+    color: var(--card-white);
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.email-cta-btn:hover {
+    background-color: var(--strawberry-dark);
+    transform: scale(1.05);
+}
+
+.social-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.social-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+/* [特效] 滑鼠移到社群圓形圖示按鈕時旋轉 360 度並變色 — 使用 transition + transform: rotate */
+.social-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--card-white);
+    color: var(--cocoa-brown);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.4s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.social-svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.social-circle:hover {
+    background-color: var(--mint-green);
+    color: var(--cocoa-brown);
+    transform: rotate(360deg) scale(1.1);
+}
+
+.email-address-text {
+    font-size: 0.84rem;
+    color: var(--cocoa-brown);
+}
+
+/* 頁尾 */
+.site-footer {
+    padding: 24px 0 36px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.85rem;
+    color: var(--cocoa-muted);
+}
+
+.footer-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-mini-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* 響應式排版 (手機與平板自適應) */
+@media (max-width: 900px) {
+    .about-grid,
+    .exp-card,
+    .contact-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .traits-grid,
+    .extra-info-bar,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exp-header-line,
+    .contact-actions,
+    .footer-flex {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
